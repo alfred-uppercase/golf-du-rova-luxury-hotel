@@ -219,6 +219,52 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_events: {
+        Row: {
+          browser: string
+          country: string
+          created_at: string
+          device: string
+          event_type: string
+          id: string
+          latitude: number | null
+          longitude: number | null
+          os: string
+          path: string
+          referrer: string
+          visit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          browser: string
+          country?: string
+          created_at?: string
+          device: string
+          event_type: string
+          id: string
+          latitude?: number | null
+          longitude?: number | null
+          os: string
+          path: string
+          referrer?: string
+          visit_id: string
+        }
+        Update: {
+          browser?: string
+          country?: string
+          created_at?: string
+          device?: string
+          event_type?: string
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          os?: string
+          path?: string
+          referrer?: string
+          visit_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -232,6 +278,7 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      visitor_report: { Args: { _from: string; _to: string }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "editor"
