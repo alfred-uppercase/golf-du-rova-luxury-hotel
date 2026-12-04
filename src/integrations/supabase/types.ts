@@ -24,6 +24,7 @@ export type Database = {
           title_fr: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           description_en?: string
           description_fr?: string
@@ -50,6 +51,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -79,6 +81,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           alt_en?: string
           alt_fr?: string
@@ -127,6 +130,7 @@ export type Database = {
           title_en: string
           title_fr: string
         }
+        ComputedFields: never
         Insert: {
           alt_en?: string
           alt_fr?: string
@@ -162,6 +166,7 @@ export type Database = {
           key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           en?: string
           fr?: string
@@ -182,6 +187,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -200,6 +206,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
