@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { useEffect } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { VisitorTracker } from "@/components/visitor-tracker";
 
 import appCss from "../styles.css?url";
 
@@ -101,6 +102,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <PageTransition />
+        <VisitorTracker />
         <Outlet />
         <Toaster />
       </LanguageProvider>

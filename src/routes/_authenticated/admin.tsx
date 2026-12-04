@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { BedDouble, UtensilsCrossed, Home, Flag, Search, Users, LayoutDashboard, LogOut, ExternalLink } from "lucide-react";
+import { BedDouble, UtensilsCrossed, Home, Flag, Search, Users, LayoutDashboard, LogOut, ExternalLink, Images } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyRoles } from "@/lib/admin";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ const NAV = [
   { to: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
   { to: "/admin/accueil", label: "Page d'accueil", icon: Home },
   { to: "/admin/golf", label: "Golf 18 trous", icon: Flag },
+  { to: "/admin/galerie", label: "Galerie du golf", icon: Images },
   { to: "/admin/chambres", label: "Chambres", icon: BedDouble },
   { to: "/admin/restaurants", label: "Restaurants", icon: UtensilsCrossed },
   { to: "/admin/seo", label: "Référencement (SEO)", icon: Search },
@@ -59,8 +60,8 @@ function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen flex bg-stone-soft font-body text-foreground">
-      <aside className="w-64 shrink-0 bg-primary text-primary-foreground flex flex-col">
+    <div className="min-h-screen flex flex-col md:flex-row bg-stone-soft font-body text-foreground">
+      <aside className="w-full md:w-64 shrink-0 bg-primary text-primary-foreground flex flex-col">
         <div className="p-6 border-b border-primary-foreground/10">
           <img src="/images/logo-golf-rova.png" alt="Golf du Rova" className="h-12" />
           <p className="mt-3 text-[10px] font-mono uppercase tracking-[0.25em] opacity-70">Administration</p>
@@ -97,7 +98,7 @@ function AdminLayout() {
           </button>
         </div>
       </aside>
-      <main className="flex-1 p-6 md:p-10 overflow-x-hidden">
+      <main className="flex-1 min-w-0 p-6 md:p-10 overflow-x-hidden">
         <Outlet />
       </main>
     </div>

@@ -19,6 +19,6 @@
 
 - [x] Espace admin (admins/éditeurs) : chambres, restaurants, accueil, golf, SEO, utilisateurs
 
-- [ ] Afficher et modifier les dix photos de la galerie golf dans l’admin
-- [ ] Ajouter les statistiques visiteurs filtrées par période au tableau de bord
-- [ ] Afficher la carte géographique OpenStreetMap
+- [x] Afficher et modifier les dix photos de la galerie golf dans l’admin
+- [x] Ajouter les statistiques visiteurs filtrées par période au tableau de bord
+- [x] Afficher la carte géographique OpenStreetMap

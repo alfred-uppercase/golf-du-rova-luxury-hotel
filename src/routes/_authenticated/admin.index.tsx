@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BedDouble, UtensilsCrossed, Home, Flag, Search } from "lucide-react";
+import { VisitorAnalytics } from "@/components/admin-visitor-analytics";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [{ title: "Statistiques visiteurs — Administration Golf du Rova" }, { name: "description", content: "Audience, appareils et provenance des visites du Golf du Rova." }, { property: "og:title", content: "Statistiques visiteurs — Golf du Rova" }, { property: "og:description", content: "Tableau de bord des visites du site." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Dashboard,
 });
 
@@ -15,7 +17,9 @@ const CARDS = [
 
 function Dashboard() {
   return (
-    <div className="max-w-5xl">
+    <div className="max-w-7xl space-y-10">
+      <VisitorAnalytics />
+      <section className="border-t border-border pt-8">
       <h1 className="font-display text-4xl mb-2">Bienvenue</h1>
       <p className="text-muted-foreground mb-10">Choisissez ce que vous souhaitez modifier sur le site.</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -27,6 +31,7 @@ function Dashboard() {
           </Link>
         ))}
       </div>
+      </section>
     </div>
   );
 }

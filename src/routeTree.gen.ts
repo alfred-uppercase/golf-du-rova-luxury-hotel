@@ -21,6 +21,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAccueilRouteImport } from './routes/_authenticated/admin.accueil'
 import { Route as AuthenticatedAdminChambresRouteImport } from './routes/_authenticated/admin.chambres'
+import { Route as AuthenticatedAdminGalerieRouteImport } from './routes/_authenticated/admin.galerie'
 import { Route as AuthenticatedAdminGolfRouteImport } from './routes/_authenticated/admin.golf'
 import { Route as AuthenticatedAdminRestaurantsRouteImport } from './routes/_authenticated/admin.restaurants'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
@@ -87,6 +88,12 @@ const AuthenticatedAdminChambresRoute =
     path: '/chambres',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminGalerieRoute =
+  AuthenticatedAdminGalerieRouteImport.update({
+    id: '/galerie',
+    path: '/galerie',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminGolfRoute = AuthenticatedAdminGolfRouteImport.update({
   id: '/golf',
   path: '/golf',
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/admin/accueil': typeof AuthenticatedAdminAccueilRoute
   '/admin/chambres': typeof AuthenticatedAdminChambresRoute
+  '/admin/galerie': typeof AuthenticatedAdminGalerieRoute
   '/admin/golf': typeof AuthenticatedAdminGolfRoute
   '/admin/restaurants': typeof AuthenticatedAdminRestaurantsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -137,6 +145,7 @@ export interface FileRoutesByTo {
   '/restaurants': typeof RestaurantsRoute
   '/admin/accueil': typeof AuthenticatedAdminAccueilRoute
   '/admin/chambres': typeof AuthenticatedAdminChambresRoute
+  '/admin/galerie': typeof AuthenticatedAdminGalerieRoute
   '/admin/golf': typeof AuthenticatedAdminGolfRoute
   '/admin/restaurants': typeof AuthenticatedAdminRestaurantsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -156,6 +165,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/admin/accueil': typeof AuthenticatedAdminAccueilRoute
   '/_authenticated/admin/chambres': typeof AuthenticatedAdminChambresRoute
+  '/_authenticated/admin/galerie': typeof AuthenticatedAdminGalerieRoute
   '/_authenticated/admin/golf': typeof AuthenticatedAdminGolfRoute
   '/_authenticated/admin/restaurants': typeof AuthenticatedAdminRestaurantsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin/accueil'
     | '/admin/chambres'
+    | '/admin/galerie'
     | '/admin/golf'
     | '/admin/restaurants'
     | '/admin/seo'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/restaurants'
     | '/admin/accueil'
     | '/admin/chambres'
+    | '/admin/galerie'
     | '/admin/golf'
     | '/admin/restaurants'
     | '/admin/seo'
@@ -209,6 +221,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/admin/accueil'
     | '/_authenticated/admin/chambres'
+    | '/_authenticated/admin/galerie'
     | '/_authenticated/admin/golf'
     | '/_authenticated/admin/restaurants'
     | '/_authenticated/admin/seo'
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminChambresRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/galerie': {
+      id: '/_authenticated/admin/galerie'
+      path: '/galerie'
+      fullPath: '/admin/galerie'
+      preLoaderRoute: typeof AuthenticatedAdminGalerieRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/golf': {
       id: '/_authenticated/admin/golf'
       path: '/golf'
@@ -347,6 +367,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAccueilRoute: typeof AuthenticatedAdminAccueilRoute
   AuthenticatedAdminChambresRoute: typeof AuthenticatedAdminChambresRoute
+  AuthenticatedAdminGalerieRoute: typeof AuthenticatedAdminGalerieRoute
   AuthenticatedAdminGolfRoute: typeof AuthenticatedAdminGolfRoute
   AuthenticatedAdminRestaurantsRoute: typeof AuthenticatedAdminRestaurantsRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
@@ -357,6 +378,7 @@ interface AuthenticatedAdminRouteChildren {
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAccueilRoute: AuthenticatedAdminAccueilRoute,
   AuthenticatedAdminChambresRoute: AuthenticatedAdminChambresRoute,
+  AuthenticatedAdminGalerieRoute: AuthenticatedAdminGalerieRoute,
   AuthenticatedAdminGolfRoute: AuthenticatedAdminGolfRoute,
   AuthenticatedAdminRestaurantsRoute: AuthenticatedAdminRestaurantsRoute,
   AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
